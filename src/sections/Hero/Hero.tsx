@@ -63,6 +63,7 @@ export function Hero() {
           aria-hidden="true"
           className="hero-visual relative mx-auto h-[300px] w-full max-w-[440px] md:h-[320px] md:max-w-[520px] lg:absolute lg:top-[4%] lg:right-[-9vw] lg:bottom-[-14%] lg:left-[44%] lg:h-auto lg:w-auto lg:max-w-none"
         >
+          <div className="hero-circle absolute top-1/2 left-1/2 aspect-square h-[92%] -translate-x-1/2 -translate-y-1/2 rounded-full" />
           <div className="hero-glow absolute inset-[10%_5%_0_10%] rounded-full" />
           <div className="hero-floor absolute right-[5%] bottom-[2%] left-[5%] h-[22%] rounded-[50%]" />
           <div className="hero-float absolute inset-0">
