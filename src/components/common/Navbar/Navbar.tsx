@@ -76,13 +76,19 @@ export function Navbar() {
           solid ? 'border-line bg-bg/75 backdrop-blur-md' : 'border-transparent bg-transparent'
         }`}
       >
-        <div className="mx-auto grid h-(--spacing-nav) max-w-[1200px] grid-cols-[1fr_auto] items-center px-4 lg:grid-cols-[1fr_auto_1fr] lg:px-8">
+        <div className="container-site grid h-(--spacing-nav) grid-cols-[1fr_auto] items-center lg:grid-cols-[1fr_auto_1fr]">
           <a
             href="#inicio"
-            className="inline-flex min-h-11 items-center gap-2.5 justify-self-start"
+            className="inline-flex min-h-11 items-center gap-3 justify-self-start lg:gap-3.5"
           >
-            <img src="/brand/merva-simbolo.svg" alt="" width={36} height={23} />
-            <span className="font-display text-lg font-bold tracking-[0.18em] text-white">
+            <img
+              src="/brand/merva-simbolo.svg"
+              alt=""
+              width={56}
+              height={36}
+              className="h-7 w-auto lg:h-9"
+            />
+            <span className="font-display text-[22px] leading-none font-bold tracking-[0.16em] text-white lg:text-[26px]">
               {t.logoText}
             </span>
             <span className="sr-only">{t.logoAlt}</span>
@@ -132,7 +138,7 @@ export function Navbar() {
             if (event.target === event.currentTarget) closeMenu(true);
           }}
         >
-          <nav aria-label={t.navLabel} className="mx-auto max-w-[1200px] py-6">
+          <nav aria-label={t.navLabel} className="container-site py-6">
             <ul className="flex flex-col">
               {navLinks.map((link) => (
                 <li key={link.id}>

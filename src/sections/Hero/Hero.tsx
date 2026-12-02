@@ -13,14 +13,14 @@ export function Hero() {
       {/* Iluminação de fundo: da direita e de baixo */}
       <div aria-hidden="true" className="hero-light pointer-events-none absolute inset-0 -z-10" />
 
-      <div className="mx-auto grid w-full max-w-[1200px] items-center gap-6 px-4 py-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:px-8 lg:py-16">
-        <div className="relative z-10 max-w-[620px]">
+      <div className="container-site grid items-center gap-8 py-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:pt-8 lg:pb-24">
+        <div className="relative z-10 max-w-[680px]">
           <h1
             id="hero-title"
             className="hero-in font-display text-[clamp(2.5rem,1.75rem+3.333vw,4.75rem)] leading-[1.05] font-extrabold tracking-[-0.03em] text-white"
           >
             {hero.titleLines.map((line) => (
-              <span key={line} className="lg:block">
+              <span key={line} className="md:block">
                 {line}{' '}
               </span>
             ))}
@@ -29,11 +29,11 @@ export function Hero() {
             </span>
           </h1>
 
-          <p className="hero-in hero-in-2 mt-5 max-w-[30ch] text-lg leading-relaxed text-muted lg:text-xl">
+          <p className="hero-in hero-in-2 mt-6 max-w-[32ch] text-lg leading-relaxed text-muted lg:text-xl">
             {hero.subtitle}
           </p>
 
-          <div className="hero-in hero-in-3 mt-8 flex flex-wrap items-center gap-x-8 gap-y-4">
+          <div className="hero-in hero-in-3 mt-8 flex flex-wrap lg:mt-10 items-center gap-x-8 gap-y-4">
             <a
               href={buildDiagnosticoMailto()}
               className="group inline-flex min-h-12 items-center gap-3 rounded-full bg-linear-to-r from-green-mid to-lime px-7 text-base font-semibold text-bg shadow-[0_10px_40px_-10px_rgb(180_248_76/0.6)] transition-shadow hover:shadow-[0_12px_48px_-8px_rgb(180_248_76/0.8)]"
@@ -61,7 +61,7 @@ export function Hero() {
         {/* Visual 3D: no fluxo no mobile; ancorado à direita no desktop */}
         <div
           aria-hidden="true"
-          className="hero-visual relative mx-auto h-[300px] w-full max-w-[440px] lg:absolute lg:right-[-12vw] lg:bottom-[-16%] lg:h-[110%] lg:w-[68vw] lg:max-w-[1400px]"
+          className="hero-visual relative mx-auto h-[300px] w-full max-w-[440px] md:h-[320px] md:max-w-[520px] lg:absolute lg:top-[4%] lg:right-[-9vw] lg:bottom-[-14%] lg:left-[44%] lg:h-auto lg:w-auto lg:max-w-none"
         >
           <div className="hero-glow absolute inset-[10%_5%_0_10%] rounded-full" />
           <div className="hero-floor absolute right-[5%] bottom-[2%] left-[5%] h-[22%] rounded-[50%]" />
