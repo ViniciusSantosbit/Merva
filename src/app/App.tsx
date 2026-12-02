@@ -1,17 +1,14 @@
 import { Navbar } from '@/components/common/Navbar/Navbar';
-import { placeholderSections } from '@/content/placeholders';
 import { navLinks } from '@/content/navigation';
-import { site } from '@/content/site';
+import { placeholderSections } from '@/content/placeholders';
+import { Hero } from '@/sections/Hero/Hero';
 
 export function App() {
   return (
     <>
       <Navbar />
       <main id="conteudo" tabIndex={-1} className="outline-none">
-        {/* [PENDENTE: Hero — Etapa B] */}
-        <section id="inicio" className="flex min-h-svh items-center justify-center px-4">
-          <h1 className="font-display text-5xl font-extrabold">{site.name}</h1>
-        </section>
+        <Hero />
         {navLinks
           .filter((link) => link.id in placeholderSections)
           .map((link) => (

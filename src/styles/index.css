@@ -35,9 +35,76 @@ body {
   border-radius: 4px;
 }
 
+/* ---------- Hero ---------- */
+.hero-light {
+  background:
+    radial-gradient(60% 70% at 85% 70%, rgb(95 170 74 / 0.22), transparent 70%),
+    radial-gradient(80% 40% at 60% 105%, rgb(180 248 76 / 0.14), transparent 70%);
+}
+
+.hero-symbol {
+  perspective: 1200px;
+  transform: rotateY(-14deg) rotateX(6deg) rotateZ(-6deg);
+  overflow: visible;
+}
+
+.hero-glow {
+  background: radial-gradient(closest-side, rgb(120 210 70 / 0.45), transparent);
+  filter: blur(40px);
+}
+
+.hero-floor {
+  background: radial-gradient(closest-side, rgb(180 248 76 / 0.45), transparent);
+  filter: blur(24px);
+}
+
+/* Funde o retângulo do visual com o fundo (esquerda e base). */
+.hero-visual {
+  mask-image:
+    linear-gradient(to right, transparent 0%, #000 22%),
+    linear-gradient(to top, transparent 0%, #000 18%);
+  mask-composite: intersect;
+}
+
 @media (prefers-reduced-motion: no-preference) {
   html {
     scroll-behavior: smooth;
+  }
+
+  .hero-in {
+    animation: hero-in 0.5s ease-out both;
+  }
+  .hero-in-2 {
+    animation-delay: 0.08s;
+  }
+  .hero-in-3 {
+    animation-delay: 0.16s;
+  }
+  .hero-float {
+    animation: hero-float 7s ease-in-out infinite;
+  }
+  .hero-glow {
+    animation: hero-breathe 7s ease-in-out infinite;
+  }
+}
+
+@keyframes hero-in {
+  from {
+    /* Não parte de 0: o texto continua legível se a animação não rodar. */
+    opacity: 0.35;
+    transform: translateY(12px);
+  }
+}
+
+@keyframes hero-float {
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes hero-breathe {
+  50% {
+    opacity: 0.7;
   }
 }
 
