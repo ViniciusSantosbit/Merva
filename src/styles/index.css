@@ -54,10 +54,18 @@ body {
     radial-gradient(80% 40% at 60% 105%, rgb(180 248 76 / 0.14), transparent 70%);
 }
 
-.hero-symbol {
-  perspective: 1200px;
-  transform: rotateY(-14deg) rotateX(6deg) rotateZ(-6deg);
-  overflow: visible;
+/* Símbolo em caracteres: degradê oficial aplicado ao texto + brilho verde. */
+.ascii-merva {
+  background: linear-gradient(
+    35deg,
+    #1f8f6a 10%,
+    var(--color-green-mid) 50%,
+    var(--color-lime) 90%
+  );
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 0 6px rgb(180 248 76 / 0.35));
 }
 
 /* Círculo de fundo do símbolo: verde-escuro da marca → quase preto. */

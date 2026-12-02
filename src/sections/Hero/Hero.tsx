@@ -1,5 +1,5 @@
 import { ArrowRight } from 'lucide-react';
-import { MervaSymbol3D } from '@/components/common/MervaSymbol3D/MervaSymbol3D';
+import { AsciiMervaSymbol } from '@/components/common/AsciiMervaSymbol/AsciiMervaSymbol';
 import { hero } from '@/content/hero';
 import { buildDiagnosticoMailto } from '@/lib/contact';
 
@@ -67,7 +67,7 @@ export function Hero() {
           <div className="hero-glow absolute inset-[10%_5%_0_10%] rounded-full" />
           <div className="hero-floor absolute right-[5%] bottom-[2%] left-[5%] h-[22%] rounded-[50%]" />
           <div className="hero-float absolute inset-0">
-            <MervaSymbol3D className="hero-symbol h-full w-full" />
+            <AsciiMervaSymbol className="h-full w-full" />
           </div>
         </div>
       </div>

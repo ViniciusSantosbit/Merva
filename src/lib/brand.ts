@@ -1,9 +1,58 @@
 /**
- * Geometria do símbolo MERVA (viewBox 0 0 928 590).
- * [PENDENTE: trocar pelo path do SVG oficial; este foi redesenhado do PNG.]
+ * Contorno do símbolo MERVA (coordenadas do viewBox 0 0 928 590).
+ * [PENDENTE: trocar pelos pontos do SVG oficial; este contorno foi redesenhado do PNG.]
  * Mantenha igual ao de public/brand/merva-simbolo.svg.
  */
-export const MERVA_SYMBOL_PATH =
-  'M175 335H87L0 460l87 128h150l91-128-43-67 95-143-80-125 37-50h68l35 53-38 55 133 219h60l37 60-35 53h-64l-81-127-50 74 86 128h152l90-130-50-80 85-120h73l90-132L838 0H686l-89 128 43 72 92-125h65l33 53-37 55h-65l-96 147h-64l-81-123 51-82-82-122H288l-88 124 87 131-92 145 35 57-37 55h-65l-38-55 85-125Z';
+export const MERVA_SYMBOL_POINTS: readonly (readonly [number, number])[] = [
+  [175, 335],
+  [87, 335],
+  [0, 460],
+  [87, 588],
+  [237, 588],
+  [328, 460],
+  [285, 393],
+  [380, 250],
+  [300, 125],
+  [337, 75],
+  [405, 75],
+  [440, 128],
+  [402, 183],
+  [535, 402],
+  [595, 402],
+  [632, 462],
+  [597, 515],
+  [533, 515],
+  [452, 388],
+  [402, 462],
+  [488, 590],
+  [640, 590],
+  [730, 460],
+  [680, 380],
+  [765, 260],
+  [838, 260],
+  [928, 128],
+  [838, 0],
+  [686, 0],
+  [597, 128],
+  [640, 200],
+  [732, 75],
+  [797, 75],
+  [830, 128],
+  [793, 183],
+  [728, 183],
+  [632, 330],
+  [568, 330],
+  [487, 207],
+  [538, 125],
+  [456, 3],
+  [288, 3],
+  [200, 127],
+  [287, 258],
+  [195, 403],
+  [230, 460],
+  [193, 515],
+  [128, 515],
+  [90, 460],
+];
 
 export const MERVA_SYMBOL_VIEWBOX = { width: 928, height: 590 } as const;
