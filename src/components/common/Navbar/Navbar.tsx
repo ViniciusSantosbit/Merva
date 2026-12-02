@@ -147,7 +147,11 @@ export function Navbar() {
                 </li>
               ))}
             </ul>
-            <a href={mailto} className={`${ctaClass} mt-8 flex w-full`} onClick={() => closeMenu(false)}>
+            <a
+              href={mailto}
+              className={`${ctaClass} mt-8 flex w-full`}
+              onClick={() => closeMenu(false)}
+            >
               {t.cta}
             </a>
           </nav>
