@@ -71,6 +71,12 @@ export function Hero() {
           </div>
         </div>
       </div>
+
+      {/* Transição suave para a próxima seção (sem linha dura) */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 bottom-0 z-[5] h-40 bg-linear-to-b from-transparent to-bg"
+      />
     </section>
   );
 }

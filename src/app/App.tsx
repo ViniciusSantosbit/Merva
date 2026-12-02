@@ -15,7 +15,7 @@ export function App() {
             <section
               key={link.id}
               id={link.id}
-              className="flex min-h-svh items-center justify-center border-t border-line px-4"
+              className="flex min-h-svh items-center justify-center px-4"
             >
               <h2 className="font-display text-2xl font-bold text-muted">
                 {placeholderSections[link.id as keyof typeof placeholderSections]}
