@@ -35,17 +35,15 @@ body {
   border-radius: 4px;
 }
 
-/* Container único do site: até 1440px, margem 16 → 32 → 64px. */
+/* Container único do site: largura total, margem 16 → 24 → 40px (conteúdo quase na borda). */
 @utility container-site {
   width: 100%;
-  max-width: 1440px;
-  margin-inline: auto;
   padding-inline: 16px;
   @media (width >= 48rem) {
-    padding-inline: 32px;
+    padding-inline: 24px;
   }
   @media (width >= 80rem) {
-    padding-inline: 64px;
+    padding-inline: 40px;
   }
 }
 
