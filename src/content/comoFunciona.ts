@@ -2,6 +2,7 @@ export type EtapaIcon =
   'diagnostico' | 'mapeamento' | 'desenvolvimento' | 'validacao' | 'implantacao' | 'suporte';
 
 export const comoFunciona = {
+  eyebrow: 'Processo',
   title: 'Como funciona',
   subtitle:
     'Seis etapas claras, do primeiro diagnóstico ao suporte. O escritório sabe o que está sendo feito em cada uma.',

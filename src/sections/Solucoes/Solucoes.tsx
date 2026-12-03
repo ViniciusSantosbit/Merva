@@ -33,7 +33,7 @@ export function Solucoes() {
       className="relative -scroll-mt-[88px] px-4 py-20 lg:-scroll-mt-[155px] lg:py-28"
     >
       <div className="container-site">
-        <p className="text-sm font-semibold tracking-widest text-lime uppercase">
+        <p className="inline-block border border-lime px-4 py-2 text-xs font-semibold tracking-[0.25em] text-lime uppercase">
           {solucoes.eyebrow}
         </p>
         <h2
