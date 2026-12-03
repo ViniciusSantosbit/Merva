@@ -74,5 +74,5 @@ export const comoFunciona = {
       ],
     },
   ],
-  cta: 'Agendar diagnóstico',
+  cta: 'Marcar reunião',
 } as const;
