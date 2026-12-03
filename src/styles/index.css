@@ -258,3 +258,78 @@ body {
     animation: none;
   }
 }
+
+/* ---------- Fluxo da seção Como funciona ---------- */
+.flow-hub {
+  --glow: 0;
+  box-shadow:
+    0 0 calc(24px + 46px * var(--glow)) rgb(180 248 76 / calc(0.1 + 0.32 * var(--glow))),
+    inset 0 0 24px rgb(180 248 76 / calc(0.04 + 0.1 * var(--glow)));
+  border-color: rgb(180 248 76 / calc(0.18 + 0.5 * var(--glow)));
+}
+
+.flow-hub-aura {
+  background: radial-gradient(
+    circle,
+    rgb(95 170 74 / calc(0.14 + 0.28 * var(--glow))) 0%,
+    transparent 70%
+  );
+  z-index: -1;
+}
+
+/* Pontinhos discretos ao fundo do diagrama. */
+.flow-grid::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgb(255 255 255 / 0.07) 1px, transparent 1px);
+  background-size: 28px 28px;
+  mask-image: radial-gradient(ellipse at center, #000 30%, transparent 75%);
+  pointer-events: none;
+}
+
+/* Trilha vertical do layout de celular, com um pulso descendo. */
+.flow-rail::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 5px;
+  width: 1px;
+  background: rgb(255 255 255 / 0.2);
+}
+
+.flow-rail::after {
+  content: '';
+  position: absolute;
+  left: 3px;
+  top: 0;
+  width: 5px;
+  height: 36px;
+  border-radius: 9999px;
+  background: linear-gradient(to bottom, transparent, var(--color-lime));
+  filter: blur(1px);
+  animation: flow-drop 3.2s linear infinite;
+}
+
+@keyframes flow-drop {
+  from {
+    transform: translateY(-40px);
+    opacity: 0;
+  }
+  10%,
+  90% {
+    opacity: 1;
+  }
+  to {
+    transform: translateY(var(--flow-rail-end, 900px));
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flow-rail::after {
+    animation: none;
+    display: none;
+  }
+}
