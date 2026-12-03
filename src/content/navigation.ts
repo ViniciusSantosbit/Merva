@@ -12,12 +12,12 @@ export const navigationText = {
 } as const;
 
 const allLinks: readonly NavLink[] = [
-  { id: 'inicio', label: 'Início' },
-  { id: 'solucoes', label: 'Soluções' },
-  { id: 'como-funciona', label: 'Como funciona' },
-  { id: 'experiencia', label: 'Experiência' },
-  { id: 'time', label: 'Time' },
-  { id: 'faq', label: 'FAQ' },
+  { id: 'inicio', icon: 'home', label: 'Início' },
+  { id: 'solucoes', icon: 'layers', label: 'Soluções' },
+  { id: 'como-funciona', icon: 'workflow', label: 'Como funciona' },
+  { id: 'experiencia', icon: 'briefcase', label: 'Experiência' },
+  { id: 'time', icon: 'users', label: 'Time' },
+  { id: 'faq', icon: 'help', label: 'FAQ' },
 ];
 
 /** "Experiência" só aparece quando há empresa autorizada. */

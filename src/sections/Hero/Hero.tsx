@@ -10,6 +10,17 @@ export function Hero() {
       aria-labelledby="hero-title"
       className="hero relative isolate flex min-h-[max(640px,100svh)] items-center overflow-hidden pt-(--spacing-nav)"
     >
+      {/* Imagem de fundo (arco de luz) tingida no verde da marca */}
+      <img
+        src="/hero/orbita.jpg"
+        alt=""
+        aria-hidden="true"
+        width={3840}
+        height={2152}
+        decoding="async"
+        fetchPriority="high"
+        className="hero-bg pointer-events-none absolute inset-0 -z-20 h-full w-full object-cover"
+      />
       {/* Iluminação de fundo: da direita e de baixo */}
       <div aria-hidden="true" className="hero-light pointer-events-none absolute inset-0 -z-10" />
 

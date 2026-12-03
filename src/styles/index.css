@@ -12,6 +12,7 @@
   --color-lime: #b4f84c;
 
   --font-display: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
+  --font-logo: 'Exo 2', ui-sans-serif, system-ui, sans-serif;
   --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
 
   --spacing-nav: 80px;
@@ -48,6 +49,21 @@ body {
 }
 
 /* ---------- Hero ---------- */
+/* Foto do arco de luz: laranja original girado para o verde MERVA. */
+.hero-bg {
+  filter: hue-rotate(75deg) saturate(1.15) brightness(0.85);
+  opacity: 0.9;
+  /* Apaga a linha na região do símbolo animado para destacá-lo. */
+  --hero-bg-mask: radial-gradient(
+    30% 45% at 72% 58%,
+    rgb(0 0 0 / 0.15) 0%,
+    rgb(0 0 0 / 0.35) 50%,
+    #000 100%
+  );
+  -webkit-mask-image: var(--hero-bg-mask);
+  mask-image: var(--hero-bg-mask);
+}
+
 .hero-light {
   background:
     radial-gradient(60% 70% at 85% 70%, rgb(95 170 74 / 0.22), transparent 70%),
@@ -149,4 +165,65 @@ body {
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
+}
+
+/* RevolvingGlareNavbar: reflexo especular girando sobre o item ativo. */
+.rgn-glare {
+  background: conic-gradient(
+    from 0deg,
+    transparent 0deg,
+    rgb(255 255 255 / 0.28) 25deg,
+    transparent 70deg,
+    transparent 360deg
+  );
+  transition: transform 200ms ease-out;
+}
+
+.rgn-glare-spin {
+  animation: rgn-spin 6s linear infinite;
+}
+
+@keyframes rgn-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rgn-glare-spin {
+    animation: none;
+  }
+}
+
+/* Navbar: logo que entra/sai da pílula ao rolar. */
+.nav-logo-float {
+  transition: transform 650ms cubic-bezier(0.65, 0, 0.35, 1);
+  will-change: transform;
+}
+
+.nav-logo-slot {
+  overflow: hidden;
+  transition: width 450ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.nav-logo-text {
+  transition:
+    opacity 300ms ease,
+    transform 400ms ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nav-logo-float,
+  .nav-logo-slot,
+  .nav-logo-text {
+    transition: none;
+  }
+}
+
+.nav-logo-img {
+  transition: filter 650ms ease;
+}
+
+.nav-logo-white {
+  filter: brightness(0) invert(1);
 }
