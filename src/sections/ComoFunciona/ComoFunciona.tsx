@@ -41,7 +41,7 @@ export function ComoFunciona() {
     <section
       id="como-funciona"
       aria-labelledby="como-funciona-title"
-      className="relative px-4 py-14 lg:py-20"
+      className="relative -scroll-mt-[56px] px-4 py-14 lg:py-20"
     >
       <div className="container-site">
         <div className="mx-auto max-w-3xl text-center">
