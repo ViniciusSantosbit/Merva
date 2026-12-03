@@ -1,6 +1,7 @@
 import { Navbar } from '@/components/common/Navbar/Navbar';
 import { navLinks } from '@/content/navigation';
 import { placeholderSections } from '@/content/placeholders';
+import { ComoFunciona } from '@/sections/ComoFunciona/ComoFunciona';
 import { Hero } from '@/sections/Hero/Hero';
 import { Solucoes } from '@/sections/Solucoes/Solucoes';
 
@@ -11,6 +12,7 @@ export function App() {
       <main id="conteudo" tabIndex={-1} className="outline-none">
         <Hero />
         <Solucoes />
+        <ComoFunciona />
         {navLinks
           .filter((link) => link.id in placeholderSections)
           .map((link) => (
