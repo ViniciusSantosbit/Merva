@@ -3,8 +3,9 @@ export type SolucaoIcon =
 
 export const solucoes = {
   eyebrow: 'Soluções',
-  title: 'Seu time perde horas no que a automação já faz.',
-  subtitle: 'Onde o trabalho manual consome o escritório e como a MERVA devolve esse tempo.',
+  title: 'Horas da sua equipe estão sendo queimadas em tarefas que não geram valor.',
+  subtitle:
+    'Desenvolvemos fluxos inteligentes e personalizados para cada etapa do seu escritório, reduzindo o retrabalho e acelerando suas entregas.',
   manualLabel: 'Hoje, no manual',
   mervaLabel: 'Com a MERVA',
   moreLabel: 'Ver detalhes',

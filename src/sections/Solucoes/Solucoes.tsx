@@ -30,7 +30,7 @@ export function Solucoes() {
     <section
       id="solucoes"
       aria-labelledby="solucoes-title"
-      className="relative px-4 py-20 lg:py-28"
+      className="relative -scroll-mt-[88px] px-4 py-20 lg:-scroll-mt-[155px] lg:py-28"
     >
       <div className="container-site">
         <p className="text-sm font-semibold tracking-widest text-lime uppercase">
@@ -102,11 +102,11 @@ export function Solucoes() {
         </ul>
 
         <div className="mt-8 grid gap-4 md:grid-cols-2">
-          <p className="flex items-start gap-3 text-sm text-muted">
-            <ShieldCheck aria-hidden="true" size={18} className="mt-0.5 shrink-0 text-lime" />
+          <p className="flex items-start gap-2 text-xs text-muted">
+            <ShieldCheck aria-hidden="true" size={15} className="mt-px shrink-0 text-lime" />
             {solucoes.humanNote}
           </p>
-          <p className="text-sm text-muted">
+          <p className="text-xs text-muted">
             {solucoes.insight.text}{' '}
             <a
               href={solucoes.insight.sourceHref}
