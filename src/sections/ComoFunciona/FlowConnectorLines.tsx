@@ -46,6 +46,8 @@ export function FlowConnectorLines({
 
   useEffect(() => {
     if (!animate || paths.length === 0) return;
+    // Sem geometria de SVG (ex.: jsdom nos testes) não há o que animar.
+    if (typeof pathEls.current[0]?.getTotalLength !== 'function') return;
 
     const lengths = paths.map((_, i) => pathEls.current[i]?.getTotalLength() ?? 0);
     const progress = paths.map((_, i) => (i * STAGGER) % 1);
