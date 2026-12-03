@@ -77,9 +77,9 @@ export function ComoFunciona() {
                   return (
                     <li
                       key={etapa.id}
-                      className="relative rounded-2xl border border-line bg-surface/70 p-5 transition-all duration-300 ease-out hover:border-lime/50 hover:bg-surface motion-safe:hover:-translate-y-1"
+                      className="relative rounded-2xl border border-line bg-surface/70 p-4 transition-all duration-300 ease-out hover:border-lime/50 hover:bg-surface motion-safe:hover:-translate-y-1"
                     >
-                      <div className="mb-4 flex items-center gap-3">
+                      <div className="mb-3 flex items-center gap-3">
                         <span className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-lime/10 text-lime">
                           <Icon size={20} aria-hidden={true} />
                         </span>
@@ -88,8 +88,8 @@ export function ComoFunciona() {
                         </h3>
                         <Numero n={linhaIndex * 3 + i + 1} className="ml-auto md:hidden" />
                       </div>
-                      <p className="mb-4 text-sm text-muted">{etapa.text}</p>
-                      <ul className="space-y-2.5">
+                      <p className="mb-3 text-sm text-muted">{etapa.text}</p>
+                      <ul className="space-y-2">
                         {etapa.benefits.map((benefit) => (
                           <li key={benefit} className="flex items-start gap-2.5 text-sm text-muted">
                             <span
@@ -110,7 +110,7 @@ export function ComoFunciona() {
           ))}
         </div>
 
-        <div className="mt-8 text-center">
+        <div className="mt-6 text-center">
           <a
             href={buildDiagnosticoMailto()}
             className="group inline-flex min-h-11 items-center gap-2 rounded-full bg-linear-to-r from-green-mid to-lime px-6 text-sm font-semibold text-bg"
