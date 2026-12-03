@@ -2,6 +2,7 @@ import { Navbar } from '@/components/common/Navbar/Navbar';
 import { navLinks } from '@/content/navigation';
 import { placeholderSections } from '@/content/placeholders';
 import { Hero } from '@/sections/Hero/Hero';
+import { Solucoes } from '@/sections/Solucoes/Solucoes';
 
 export function App() {
   return (
@@ -9,6 +10,7 @@ export function App() {
       <Navbar />
       <main id="conteudo" tabIndex={-1} className="outline-none">
         <Hero />
+        <Solucoes />
         {navLinks
           .filter((link) => link.id in placeholderSections)
           .map((link) => (

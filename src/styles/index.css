@@ -228,3 +228,32 @@ body {
   /* zinc-400 (#a1a1aa), mesmo cinza dos ícones ociosos da navbar */
   filter: brightness(0) invert(0.63);
 }
+
+/* ---------- Modal de detalhes (Soluções) ---------- */
+@keyframes modal-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes modal-rise {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.97);
+  }
+}
+
+.modal-backdrop {
+  animation: modal-fade 200ms ease-out;
+}
+
+.modal-panel {
+  animation: modal-rise 280ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .modal-backdrop,
+  .modal-panel {
+    animation: none;
+  }
+}
