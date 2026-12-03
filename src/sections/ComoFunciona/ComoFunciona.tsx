@@ -77,21 +77,21 @@ export function ComoFunciona() {
                   return (
                     <li
                       key={etapa.id}
-                      className="relative rounded-2xl border border-line bg-surface/70 p-4 transition-all duration-300 ease-out hover:border-lime/50 hover:bg-surface motion-safe:hover:-translate-y-1"
+                      className="relative rounded-2xl border border-line bg-surface/70 p-5 transition-all duration-300 ease-out hover:border-lime/50 hover:bg-surface motion-safe:hover:-translate-y-1"
                     >
-                      <div className="mb-3 flex items-center gap-3">
-                        <span className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-lime/10 text-lime">
-                          <Icon size={18} aria-hidden={true} />
+                      <div className="mb-4 flex items-center gap-3">
+                        <span className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-lime/10 text-lime">
+                          <Icon size={20} aria-hidden={true} />
                         </span>
-                        <h3 className="font-display text-lg font-semibold text-white">
+                        <h3 className="font-display text-xl font-semibold text-white">
                           {etapa.title}
                         </h3>
                         <Numero n={linhaIndex * 3 + i + 1} className="ml-auto md:hidden" />
                       </div>
-                      <p className="mb-3 text-sm text-muted">{etapa.text}</p>
-                      <ul className="space-y-2">
+                      <p className="mb-4 text-sm text-muted">{etapa.text}</p>
+                      <ul className="space-y-2.5">
                         {etapa.benefits.map((benefit) => (
-                          <li key={benefit} className="flex items-start gap-2.5 text-xs text-muted">
+                          <li key={benefit} className="flex items-start gap-2.5 text-sm text-muted">
                             <span
                               aria-hidden="true"
                               className="mt-0.5 flex size-4 shrink-0 items-center justify-center rounded-full bg-lime/20"
