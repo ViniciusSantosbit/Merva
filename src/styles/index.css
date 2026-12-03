@@ -225,5 +225,6 @@ body {
 }
 
 .nav-logo-white {
-  filter: brightness(0) invert(1);
+  /* zinc-400 (#a1a1aa), mesmo cinza dos ícones ociosos da navbar */
+  filter: brightness(0) invert(0.63);
 }
