@@ -5,6 +5,7 @@ import '@fontsource/inter/latin-500.css';
 import '@fontsource/plus-jakarta-sans/latin-700.css';
 import '@fontsource/plus-jakarta-sans/latin-800.css';
 import '@fontsource/exo-2/latin-700.css';
+import '@fontsource/libre-baskerville/latin-400.css';
 import { App } from '@/app/App';
 import '@/styles/index.css';
 
