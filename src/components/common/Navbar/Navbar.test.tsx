@@ -1,7 +1,7 @@
 import { fireEvent, render, screen, within } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 import { Navbar } from '@/components/common/Navbar/Navbar';
-import { getNavLinks, navigationText as t } from '@/content/navigation';
+import { navigationText as t } from '@/content/navigation';
 import { buildDiagnosticoMailto } from '@/lib/contact';
 
 function openMenu() {
@@ -71,16 +71,5 @@ describe('Navbar', () => {
     if (!panel) throw new Error('painel não abriu');
     fireEvent.click(within(panel).getByRole('link', { name: 'FAQ' }));
     expect(document.getElementById('menu-mobile')).toBeNull();
-  });
-});
-
-describe('getNavLinks', () => {
-  it('oculta "Experiência" sem empresas autorizadas', () => {
-    expect(getNavLinks([]).map((l) => l.id)).not.toContain('experiencia');
-  });
-
-  it('mostra "Experiência" com empresa autorizada', () => {
-    const links = getNavLinks([{ nome: 'Empresa Exemplo', autorizacao: 'teste' }]);
-    expect(links.map((l) => l.id)).toContain('experiencia');
   });
 });

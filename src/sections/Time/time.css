@@ -1,0 +1,197 @@
+/* Cards do time — mesma estrutura e animação de hover da VYMPA, nas cores da MERVA. */
+.team-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+  max-width: 1480px;
+  margin-inline: auto;
+}
+.team-member {
+  position: relative;
+  isolation: isolate;
+  aspect-ratio: 315 / 400;
+  min-width: 0;
+  overflow: hidden;
+  background: color-mix(in srgb, var(--color-green-deep) 35%, var(--color-surface));
+}
+.team-photo,
+.team-overlay {
+  position: absolute;
+  inset: 0;
+}
+.team-photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: brightness(0.96);
+}
+.team-overlay {
+  opacity: 0;
+  background: linear-gradient(
+    180deg,
+    rgb(95 170 74 / 5%) 10%,
+    rgb(95 170 74 / 16%) 45%,
+    rgb(5 8 10 / 94%) 100%
+  );
+  transition: opacity 280ms ease;
+}
+.team-member-info {
+  position: absolute;
+  inset: auto 20px 30px;
+  text-align: center;
+  color: #fff;
+  opacity: 0;
+  transform: translateY(10px);
+  transition:
+    opacity 280ms ease,
+    transform 280ms ease;
+  overflow-wrap: anywhere;
+}
+.team-member-info h3 {
+  font-family: var(--font-display);
+  font-size: clamp(20px, 1.8vw, 26px);
+  font-weight: 600;
+  line-height: 1.25;
+  margin: 0 0 8px;
+}
+.team-role {
+  font-size: 14px;
+  line-height: 1.5;
+  margin: 0;
+  color: var(--color-lime);
+}
+.team-description {
+  font-size: 12px;
+  line-height: 1.65;
+  margin: 12px 0 0;
+  color: var(--color-muted);
+}
+@media (hover: hover) and (pointer: fine) {
+  .team-member:hover .team-overlay {
+    opacity: 1;
+  }
+  .team-member:hover .team-member-info {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+/* Com teclado os dados aparecem sem forçar os cards na tabulação. */
+body:has(:focus-visible) .team-member[data-has-details='true'] .team-overlay,
+body:has(:focus-visible) .team-member[data-has-details='true'] .team-member-info {
+  opacity: 1;
+  transform: none;
+}
+@media (hover: none), (pointer: coarse) {
+  .team-member[data-has-details='true'] .team-overlay,
+  .team-member[data-has-details='true'] .team-member-info {
+    opacity: 1;
+    transform: none;
+  }
+}
+@media (max-width: 1099px) {
+  .team-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    max-width: 800px;
+  }
+}
+@media (max-width: 599px) {
+  .team-grid {
+    grid-template-columns: 1fr;
+    max-width: 390px;
+  }
+  .team-member[data-has-details='true'] .team-overlay,
+  .team-member[data-has-details='true'] .team-member-info {
+    opacity: 1;
+    transform: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .team-overlay,
+  .team-member-info {
+    transition: none;
+    transform: none;
+  }
+}
+
+/* Empresas atendidas pela equipe (animação definitiva a escolher). */
+.experiencia-card {
+  position: absolute;
+  width: 11rem;
+  height: 14rem;
+  overflow: hidden;
+  border: 1px solid var(--color-line);
+  border-radius: 1rem;
+  background:
+    radial-gradient(80% 60% at 50% 35%, rgb(95 170 74 / 0.18), transparent 70%),
+    var(--color-surface);
+  pointer-events: none;
+  will-change: transform, filter, opacity;
+}
+@media (width >= 40rem) {
+  .experiencia-card {
+    width: 14rem;
+    height: 20rem;
+  }
+}
+@media (width >= 64rem) {
+  .experiencia-card {
+    width: 16rem;
+    height: 24rem;
+  }
+}
+.experiencia-card-logo {
+  position: absolute;
+  top: 42%;
+  left: 50%;
+  /* Largura definida por empresa (logoEscala), pois cada arquivo tem margem diferente. */
+  max-width: none;
+  height: auto;
+  transform: translate(-50%, -50%);
+  object-fit: contain;
+}
+.experiencia-badge {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+  border-radius: 9999px;
+  background: rgb(255 255 255 / 0.95);
+  padding: 0.125rem 0.625rem;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #05080a;
+}
+@media (width >= 40rem) {
+  .experiencia-badge {
+    top: 1.25rem;
+    right: 1.25rem;
+    padding: 0.25rem 0.75rem;
+  }
+}
+.experiencia-arrow {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--color-line);
+  border-radius: 9999px;
+  background: var(--color-surface);
+  color: var(--color-text);
+  transition:
+    border-color 200ms ease,
+    color 200ms ease,
+    transform 200ms ease;
+}
+.experiencia-arrow:not(:disabled):hover {
+  border-color: var(--color-lime);
+  color: var(--color-lime);
+}
+.experiencia-arrow:not(:disabled):active {
+  transform: scale(0.92);
+}
+.experiencia-arrow:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}

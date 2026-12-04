@@ -5,6 +5,7 @@ import { ComoFunciona } from '@/sections/ComoFunciona/ComoFunciona';
 import { Hero } from '@/sections/Hero/Hero';
 import { Planos } from '@/sections/Planos/Planos';
 import { Solucoes } from '@/sections/Solucoes/Solucoes';
+import { Time } from '@/sections/Time/Time';
 
 export function App() {
   return (
@@ -15,6 +16,7 @@ export function App() {
         <Solucoes />
         <ComoFunciona />
         <Planos />
+        <Time />
         {navLinks
           .filter((link) => link.id in placeholderSections)
           .map((link) => (

@@ -1,5 +1,4 @@
-import { empresasAutorizadas } from '@/content/experiencia';
-import type { EmpresaAutorizada, NavLink } from '@/types/content';
+import type { NavLink } from '@/types/content';
 
 export const navigationText = {
   skipLink: 'Pular para o conteúdo',
@@ -11,19 +10,12 @@ export const navigationText = {
   cta: 'Agendar diagnóstico',
 } as const;
 
-const allLinks: readonly NavLink[] = [
+/** As empresas da equipe ficam dentro da seção Time, por isso não há link "Experiência". */
+export const navLinks: readonly NavLink[] = [
   { id: 'inicio', icon: 'home', label: 'Início' },
   { id: 'solucoes', icon: 'layers', label: 'Soluções' },
   { id: 'como-funciona', icon: 'workflow', label: 'Como funciona' },
   { id: 'planos', icon: 'compass', label: 'Planos' },
-  { id: 'experiencia', icon: 'briefcase', label: 'Experiência' },
   { id: 'time', icon: 'users', label: 'Time' },
   { id: 'faq', icon: 'help', label: 'FAQ' },
 ];
-
-/** "Experiência" só aparece quando há empresa autorizada. */
-export function getNavLinks(empresas: readonly EmpresaAutorizada[]): NavLink[] {
-  return allLinks.filter((link) => link.id !== 'experiencia' || empresas.length > 0);
-}
-
-export const navLinks = getNavLinks(empresasAutorizadas);
