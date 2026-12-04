@@ -79,7 +79,7 @@ export function Hero() {
         {/* Visual 3D: no fluxo no mobile; ancorado à direita no desktop */}
         <div
           aria-hidden="true"
-          className="hero-visual relative mx-auto h-[300px] w-full max-w-[440px] md:h-[320px] md:max-w-[520px] lg:absolute lg:top-[9%] lg:right-[-9vw] lg:bottom-[12%] lg:left-[44%] lg:h-auto lg:w-auto lg:max-w-none"
+          className="hero-visual relative mx-auto h-[300px] w-full max-w-[440px] md:h-[320px] md:max-w-[520px] lg:absolute lg:top-[9%] lg:right-[-9vw] lg:bottom-[12%] lg:translate-y-[100px] lg:left-[44%] lg:h-auto lg:w-auto lg:max-w-none"
         >
           <div className="hero-circle absolute top-1/2 left-1/2 aspect-square h-[92%] -translate-x-1/2 -translate-y-1/2 rounded-full" />
           <div className="hero-glow absolute inset-[10%_5%_0_10%] rounded-full" />
