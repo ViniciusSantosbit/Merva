@@ -1,5 +1,4 @@
 import {
-  ArrowRight,
   Cable,
   CalendarClock,
   Calculator,
@@ -11,8 +10,12 @@ import {
 import { useCallback, useState, type ComponentType } from 'react';
 import { solucoes, type SolucaoIcon } from '@/content/solucoes';
 import { SolucaoModal } from './SolucaoModal';
+import { SolucaoMorphCard } from './SolucaoMorphCard';
 
-const ICONS: Record<SolucaoIcon, ComponentType<{ size?: number; 'aria-hidden'?: boolean }>> = {
+const ICONS: Record<
+  SolucaoIcon,
+  ComponentType<{ size?: number; strokeWidth?: number; 'aria-hidden'?: boolean }>
+> = {
   notas: FileSpreadsheet,
   conciliacao: ScanSearch,
   documentos: FolderOpen,
@@ -38,65 +41,30 @@ export function Solucoes() {
         </p>
         <h2
           id="solucoes-title"
-          className="mt-3 max-w-[22ch] font-display text-[clamp(2rem,1.4rem+2.4vw,3.5rem)] leading-[1.1] font-extrabold tracking-[-0.02em] text-white"
+          className="mt-3 max-w-[26ch] font-display text-[clamp(1.6rem,1.15rem+1.8vw,2.6rem)] leading-[1.1] font-extrabold tracking-[-0.02em] text-white"
         >
           {solucoes.title}
         </h2>
         <p className="mt-4 max-w-[52ch] text-lg text-muted">{solucoes.subtitle}</p>
 
-        <ul className="mt-10 grid gap-4 md:grid-cols-2 xl:grid-cols-3">
-          {solucoes.cards.map((card) => {
-            const Icon = ICONS[card.icon];
-            return (
-              <li
-                key={card.id}
-                className="group rounded-2xl border border-line bg-surface/70 p-5 transition-colors hover:border-lime/40 lg:p-6"
-              >
-                <div className="flex items-center gap-3">
-                  <span className="flex size-8 items-center justify-center rounded-full bg-lime/10 text-lime">
-                    <Icon size={16} aria-hidden={true} />
-                  </span>
-                  <h3 className="font-display text-lg font-bold text-white">{card.title}</h3>
-                  {'emBreve' in card && card.emBreve && (
-                    <span className="ml-auto shrink-0 whitespace-nowrap rounded-full border border-lime/40 px-2.5 py-0.5 text-xs font-medium text-lime">
-                      {solucoes.emBreveLabel}
-                    </span>
-                  )}
-                </div>
-
-                <div className="mt-4">
-                  <p className="text-xs font-semibold tracking-widest text-muted uppercase">
-                    {solucoes.manualLabel}
-                  </p>
-                  <p className="mt-1 text-sm text-muted line-through decoration-white/25">
-                    {card.manual}
-                  </p>
-                </div>
-
-                <button
-                  type="button"
-                  aria-haspopup="dialog"
-                  onClick={() => setOpenId(card.id)}
-                  className="group/more mt-4 flex w-full cursor-pointer gap-3 rounded-2xl border-t border-line pt-4 text-left"
-                >
-                  <ArrowRight
-                    aria-hidden="true"
-                    size={18}
-                    className="mt-1 shrink-0 text-lime transition-transform group-hover/more:translate-x-1"
-                  />
-                  <span className="block">
-                    <span className="block text-xs font-semibold tracking-widest text-lime uppercase">
-                      {solucoes.mervaLabel}
-                    </span>
-                    <span className="mt-1 block text-sm font-medium text-white">{card.merva}</span>
-                    <span className="mt-2 inline-block text-sm text-lime underline-offset-4 group-hover/more:underline">
-                      {solucoes.moreLabel}
-                    </span>
-                  </span>
-                </button>
-              </li>
-            );
-          })}
+        <ul className="mt-10 mx-auto grid max-w-6xl gap-4 md:grid-cols-2 xl:grid-cols-3">
+          {solucoes.cards.map((card) => (
+            <li key={card.id} className="min-w-0">
+              <SolucaoMorphCard
+                id={card.id}
+                title={card.title}
+                manual={card.manual}
+                manualLabel={solucoes.manualLabel}
+                merva={card.merva}
+                mervaLabel={solucoes.mervaLabel}
+                moreLabel={solucoes.moreLabel}
+                badge={'emBreve' in card && card.emBreve ? solucoes.emBreveLabel : undefined}
+                image={card.image}
+                Icon={ICONS[card.icon]}
+                onOpenDetails={() => setOpenId(card.id)}
+              />
+            </li>
+          ))}
         </ul>
 
         <div className="mt-8 grid gap-4 md:grid-cols-2">

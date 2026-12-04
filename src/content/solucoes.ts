@@ -1,6 +1,7 @@
 export type SolucaoIcon =
   'notas' | 'conciliacao' | 'documentos' | 'prazos' | 'reforma' | 'integracao';
 
+/** Fotos do card: Unsplash (licença Unsplash, uso livre). */
 export const solucoes = {
   eyebrow: 'Soluções',
   title: 'Horas da sua equipe estão sendo queimadas em tarefas que não geram valor.',
@@ -14,9 +15,10 @@ export const solucoes = {
     {
       id: 'notas',
       icon: 'notas',
+      image: '/solucoes/notas.webp',
       title: 'Notas e impostos',
-      manual: 'Importar notas e conferir os impostos uma a uma.',
-      merva: 'Importa e checa os impostos sozinha. O contador só revisa.',
+      manual: 'Imposto conferido nota por nota.',
+      merva: 'Confere os impostos sozinha. O contador revisa.',
       detail: {
         manual:
           'O fluxo é importar as notas, conferir os impostos e só então o contador decide se as informações seguem para o cliente. Emissão, importação e verificação para lançamento, somadas ao trabalho com planilhas, tomam boa parte das horas da equipe.',
@@ -31,9 +33,10 @@ export const solucoes = {
     {
       id: 'conciliacao',
       icon: 'conciliacao',
+      image: '/solucoes/conciliacao.webp',
       title: 'Conciliação',
-      manual: 'Classificar lançamentos à mão, cliente por cliente.',
-      merva: 'Classifica com as regras do seu escritório, com revisão humana.',
+      manual: 'Lançamentos classificados à mão.',
+      merva: 'Classifica com as regras do seu escritório.',
       detail: {
         manual:
           'A conciliação e a classificação são, em grande parte, manuais e sem controle do tempo gasto por cliente. Sem robô ou extensão, a tarefa leva dias. Extensões simples ajudam, mas não conhecem as regras do seu escritório.',
@@ -48,8 +51,9 @@ export const solucoes = {
     {
       id: 'documentos',
       icon: 'documentos',
+      image: '/solucoes/documentos.webp',
       title: 'Documentos dos clientes',
-      manual: 'Extratos por e-mail, baixados e organizados na mão.',
+      manual: 'Extratos organizados à mão.',
       merva: 'Captura e organiza sozinha, cliente por cliente.',
       detail: {
         manual:
@@ -65,8 +69,9 @@ export const solucoes = {
     {
       id: 'prazos',
       icon: 'prazos',
+      image: '/solucoes/prazos.webp',
       title: 'Prazos e pendências',
-      manual: 'Planilha e lembrete manual para não perder prazo.',
+      manual: 'Prazos controlados em planilha.',
       merva: 'Painel automático de prazos, certidões e pendências.',
       detail: {
         manual:
@@ -82,8 +87,9 @@ export const solucoes = {
     {
       id: 'reforma',
       icon: 'reforma',
+      image: '/solucoes/reforma.webp',
       title: 'Reforma tributária',
-      manual: 'Refazer a simulação de impacto a cada mudança de regra.',
+      manual: 'Simulação refeita a cada regra nova.',
       merva: 'Simulador de impacto por cliente, sempre atualizado.',
       emBreve: true,
       detail: {
@@ -100,8 +106,9 @@ export const solucoes = {
     {
       id: 'integracao',
       icon: 'integracao',
+      image: '/solucoes/integracao.webp',
       title: 'Sistemas',
-      manual: 'Informação repetida em sistemas que não conversam.',
+      manual: 'Mesmo dado digitado várias vezes.',
       merva: 'Conecta o que você já usa, por APIs oficiais.',
       detail: {
         manual:
