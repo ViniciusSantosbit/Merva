@@ -3,6 +3,7 @@ import { navLinks } from '@/content/navigation';
 import { placeholderSections } from '@/content/placeholders';
 import { ComoFunciona } from '@/sections/ComoFunciona/ComoFunciona';
 import { Hero } from '@/sections/Hero/Hero';
+import { Planos } from '@/sections/Planos/Planos';
 import { Solucoes } from '@/sections/Solucoes/Solucoes';
 
 export function App() {
@@ -13,6 +14,7 @@ export function App() {
         <Hero />
         <Solucoes />
         <ComoFunciona />
+        <Planos />
         {navLinks
           .filter((link) => link.id in placeholderSections)
           .map((link) => (

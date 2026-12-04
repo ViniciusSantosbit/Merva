@@ -15,6 +15,7 @@ const allLinks: readonly NavLink[] = [
   { id: 'inicio', icon: 'home', label: 'Início' },
   { id: 'solucoes', icon: 'layers', label: 'Soluções' },
   { id: 'como-funciona', icon: 'workflow', label: 'Como funciona' },
+  { id: 'planos', icon: 'compass', label: 'Planos' },
   { id: 'experiencia', icon: 'briefcase', label: 'Experiência' },
   { id: 'time', icon: 'users', label: 'Time' },
   { id: 'faq', icon: 'help', label: 'FAQ' },

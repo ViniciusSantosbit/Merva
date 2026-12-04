@@ -19,6 +19,7 @@ describe('Navbar', () => {
       'Início',
       'Soluções',
       'Como funciona',
+      'Planos',
       'Time',
       'FAQ',
     ]);
