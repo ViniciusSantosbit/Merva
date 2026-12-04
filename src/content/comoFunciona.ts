@@ -74,5 +74,15 @@ export const comoFunciona = {
       ],
     },
   ],
+  contraste: {
+    esquerda: {
+      title: 'Do caos manual',
+      text: 'Mapeamos processos lentos, planilhas dispersas e retrabalho operacional.',
+    },
+    direita: {
+      title: 'À operação autônoma',
+      text: 'Entregamos um fluxo centralizado, rastreável e pronto para escalar.',
+    },
+  },
   cta: 'Marcar reunião',
 } as const;

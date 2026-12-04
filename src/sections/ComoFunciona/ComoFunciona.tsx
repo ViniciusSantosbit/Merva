@@ -8,7 +8,7 @@ export function ComoFunciona() {
     <section
       id="como-funciona"
       aria-labelledby="como-funciona-title"
-      className="relative -scroll-mt-[76px] px-4 py-14 lg:py-20"
+      className="relative -scroll-mt-[76px] overflow-x-clip px-4 py-14 lg:py-20"
     >
       <div className="container-site">
         <div className="mx-auto max-w-3xl text-center">
@@ -21,25 +21,53 @@ export function ComoFunciona() {
           >
             {comoFunciona.title}
           </h2>
-          <p className="mt-3 text-base text-muted">{comoFunciona.subtitle}</p>
+          <p className="mt-3 text-base text-zinc-400">{comoFunciona.subtitle}</p>
         </div>
 
-        <div className="mt-8">
+        <div className="relative mx-auto mt-8 max-w-5xl">
+          <div className="absolute top-1/2 right-full mr-7 hidden w-[min(14rem,calc((100vw_-_1024px)/2_-_3rem))] -translate-y-1/2 text-center min-[1400px]:block">
+            <p className="text-base font-semibold text-lime">
+              {comoFunciona.contraste.esquerda.title}
+            </p>
+            <p className="mt-1 text-sm text-zinc-400">{comoFunciona.contraste.esquerda.text}</p>
+          </div>
+          <div className="absolute top-1/2 left-full ml-2 hidden w-[min(14rem,calc((100vw_-_1024px)/2_-_3rem))] -translate-y-1/2 text-center min-[1400px]:block">
+            <p className="text-base font-semibold text-lime">
+              {comoFunciona.contraste.direita.title}
+            </p>
+            <p className="mt-1 text-sm text-zinc-400">{comoFunciona.contraste.direita.text}</p>
+          </div>
           <HowItWorksFlow />
         </div>
 
-        <div className="mt-6 text-center">
-          <a
-            href={buildDiagnosticoMailto()}
-            className="group inline-flex min-h-11 items-center gap-2 rounded-full bg-linear-to-r from-green-mid to-lime px-6 text-sm font-semibold text-bg"
-          >
-            {comoFunciona.cta}
-            <ArrowRight
-              aria-hidden="true"
-              size={16}
-              className="transition-transform group-hover:translate-x-1"
-            />
-          </a>
+        <div className="mx-auto mt-6 grid max-w-5xl items-center gap-6 lg:grid-cols-[280px_1fr_280px] min-[1400px]:flex min-[1400px]:justify-center">
+          <div className="text-center lg:text-left min-[1400px]:hidden">
+            <p className="text-base font-semibold text-lime">
+              {comoFunciona.contraste.esquerda.title}
+            </p>
+            <p className="mt-1 text-sm text-zinc-400">{comoFunciona.contraste.esquerda.text}</p>
+          </div>
+
+          <div className="text-center">
+            <a
+              href={buildDiagnosticoMailto()}
+              className="group inline-flex min-h-11 items-center gap-2 rounded-full bg-linear-to-r from-green-mid to-lime px-6 text-sm font-semibold text-bg"
+            >
+              {comoFunciona.cta}
+              <ArrowRight
+                aria-hidden="true"
+                size={16}
+                className="transition-transform group-hover:translate-x-1"
+              />
+            </a>
+          </div>
+
+          <div className="text-center lg:text-right min-[1400px]:hidden">
+            <p className="text-base font-semibold text-lime">
+              {comoFunciona.contraste.direita.title}
+            </p>
+            <p className="mt-1 text-sm text-zinc-400">{comoFunciona.contraste.direita.text}</p>
+          </div>
         </div>
       </div>
     </section>
