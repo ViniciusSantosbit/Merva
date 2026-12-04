@@ -1,6 +1,6 @@
 import type { MembroEquipe } from '@/types/content';
 
-/** Quatro posições. Rascunhos aparecem só no `npm run dev` até receberem foto e dados. */
+/** Quatro sócios. Perfis com status "rascunho" aparecem só no `npm run dev`. */
 export const equipe: readonly MembroEquipe[] = [
   {
     id: 'socio-01',
@@ -21,30 +21,30 @@ export const equipe: readonly MembroEquipe[] = [
     fotoUrl: '/equipe/ronald-salome.jpg',
     textoAlternativo: 'Ronald Salomé, Diretor de Marketing da MERVA',
     posicaoFoto: '50% 40%',
-    ordem: 2,
+    ordem: 4,
     status: 'publicado',
   },
   {
     id: 'socio-03',
-    nome: '[PENDENTE: nome do sócio 3]',
-    cargo: '[PENDENTE: cargo]',
+    nome: 'Alessandro Borges',
+    cargo: 'Diretor de Gestão',
     descricao: '',
-    fotoUrl: null,
-    textoAlternativo: '',
+    fotoUrl: '/equipe/alessandro-borges.webp',
+    textoAlternativo: 'Alessandro Borges, Diretor de Gestão da MERVA',
     posicaoFoto: '50% 40%',
     ordem: 3,
-    status: 'rascunho',
+    status: 'publicado',
   },
   {
     id: 'socio-04',
-    nome: '[PENDENTE: nome do sócio 4]',
-    cargo: '[PENDENTE: cargo]',
+    nome: 'Matheus de Alcântara',
+    cargo: 'Diretor de Desenvolvimento',
     descricao: '',
-    fotoUrl: null,
-    textoAlternativo: '',
-    posicaoFoto: '50% 40%',
-    ordem: 4,
-    status: 'rascunho',
+    fotoUrl: '/equipe/matheus-de-alcantara.webp',
+    textoAlternativo: 'Matheus de Alcântara, Diretor de Desenvolvimento da MERVA',
+    posicaoFoto: '50% 30%',
+    ordem: 2,
+    status: 'publicado',
   },
 ];
 
