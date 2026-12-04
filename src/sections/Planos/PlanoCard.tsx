@@ -30,26 +30,28 @@ export function PlanoCard({ plano, delay }: { plano: Plano; delay: number }) {
         ref={tiltRef}
         aria-labelledby={titleId}
         style={{ '--plano-accent': accent } as CSSProperties}
-        className="plano-card flex flex-col rounded-3xl border border-line bg-surface p-5 text-left"
+        className="plano-card flex flex-col rounded-3xl border border-line bg-surface px-6 py-5 text-left"
       >
-        <div className="flex items-center justify-between gap-4 border-b border-line pb-4 text-xs font-semibold tracking-[0.1em] text-(--plano-accent) uppercase">
+        <div className="flex items-center justify-between gap-4 border-b border-line pb-2.5 text-xs font-semibold tracking-[0.1em] text-(--plano-accent) uppercase">
           <span>{plano.name}</span>
-          <Icon size={22} aria-hidden={true} />
+          <Icon size={20} aria-hidden={true} />
         </div>
 
-        <div className="mt-5 flex-1">
+        <div className="mt-4 flex-1">
           <h3
             id={titleId}
-            className="font-display text-xl leading-[1.2] font-bold tracking-[-0.02em] text-balance text-white xl:min-h-[5.5rem] xl:text-[1.3rem]"
+            className="font-display text-lg leading-[1.2] font-bold tracking-[-0.02em] text-balance text-white xl:min-h-[3.5rem] xl:text-[1.1rem]"
           >
             {plano.title}
           </h3>
-          <p className="mt-4 text-sm leading-relaxed text-muted xl:min-h-[7.5rem]">{plano.text}</p>
+          <p className="mt-2 text-[0.8125rem] leading-relaxed text-muted xl:min-h-[5rem]">
+            {plano.text}
+          </p>
 
-          <p className="mt-4 text-xs font-semibold tracking-widest text-white uppercase">
+          <p className="mt-2.5 text-xs font-semibold tracking-widest text-white uppercase">
             {planos.deliveriesLabel}
           </p>
-          <ul className="mt-3 grid gap-2.5">
+          <ul className="mt-2.5 grid gap-2">
             {plano.deliveries.map((item) => (
               <li
                 key={item}
@@ -69,7 +71,7 @@ export function PlanoCard({ plano, delay }: { plano: Plano; delay: number }) {
         <a
           href={buildDiagnosticoMailto()}
           aria-label={`${plano.cta}: ${plano.name}`}
-          className="mt-6 flex min-h-11 items-center justify-between gap-3 rounded-xl border border-(--plano-accent) px-5 text-sm font-semibold text-(--plano-accent) transition-colors hover:bg-(--plano-accent)/10"
+          className="mt-5 flex min-h-10 items-center justify-between gap-3 rounded-xl border border-(--plano-accent) px-5 text-sm font-semibold text-(--plano-accent) transition-colors hover:bg-(--plano-accent)/10"
         >
           {plano.cta}
           <ArrowUpRight aria-hidden={true} size={18} />

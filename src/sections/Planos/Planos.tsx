@@ -5,13 +5,15 @@ import './planos.css';
 
 export function Planos() {
   const rootRef = useScrollReveal();
+  const [titleBefore = '', titleAfter = ''] = planos.title.split('MERVA');
+  const brand = 'MERVA';
 
   return (
     <section
       ref={rootRef}
       id="planos"
       aria-labelledby="planos-title"
-      className="relative -scroll-mt-[88px] px-4 py-20 lg:-scroll-mt-[155px] lg:py-28"
+      className="relative -scroll-mt-[84px] px-4 py-20 lg:-scroll-mt-[116px] lg:py-28"
     >
       <div className="container-site">
         <div className="mx-auto max-w-4xl text-center">
@@ -23,7 +25,9 @@ export function Planos() {
             data-reveal
             className="mt-4 font-display text-[clamp(2rem,1.4rem+2.4vw,3.5rem)] leading-[1.1] font-extrabold tracking-[-0.02em] text-balance text-white"
           >
-            {planos.title}
+            {titleBefore}
+            <span className="text-lime">{brand}</span>
+            {titleAfter}
           </h2>
           <p
             data-reveal
@@ -34,7 +38,7 @@ export function Planos() {
           </p>
         </div>
 
-        <ul className="mx-auto mt-10 grid max-w-6xl items-stretch gap-5 md:grid-cols-2 lg:grid-cols-3">
+        <ul className="mx-auto mt-7 grid max-w-[88rem] items-stretch gap-4 md:grid-cols-2 lg:grid-cols-3">
           {planos.items.map((plano, index) => (
             <PlanoCard key={plano.id} plano={plano} delay={index * 100} />
           ))}

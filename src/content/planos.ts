@@ -2,9 +2,9 @@ export type PlanoIcon = 'automacao' | 'sistema-ia' | 'agente-ia';
 
 export const planos = {
   eyebrow: 'Planos',
-  title: 'Três jeitos de a MERVA entrar na rotina do seu escritório.',
+  title: 'Escolha como a MERVA entra na sua operação.',
   subtitle:
-    'Do primeiro fluxo automatizado a um agente de IA que assume uma função inteira, com a identidade do escritório e supervisão humana. O escopo é definido no diagnóstico.',
+    'Escritórios que implementam IA escalam sem inflar a equipe. Comece pela automação ou avance para agentes inteligentes.',
   deliveriesLabel: 'Principais entregas',
   note: 'O escopo de cada plano é definido no diagnóstico, conforme a rotina e os sistemas do escritório. IA sempre com supervisão humana.',
   items: [
