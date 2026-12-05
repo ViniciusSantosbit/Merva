@@ -3,7 +3,7 @@ import { faq } from '@/content/faq';
 import { useScrollReveal } from '@/hooks/useScrollReveal';
 
 export function Faq() {
-  const [openId, setOpenId] = useState<string | null>(faq.items[0]?.id ?? null);
+  const [openId, setOpenId] = useState<string | null>(null);
   // A imagem segue a última pergunta aberta, para o painel nunca ficar vazio.
   const [imageId, setImageId] = useState<string>(faq.items[0]?.id ?? '');
   const [failed, setFailed] = useState<ReadonlySet<string>>(new Set());
