@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex" />
+    <title>Abrindo o e-mail…</title>
+    <style>
+      body {
+        margin: 0;
+        display: grid;
+        min-height: 100vh;
+        place-items: center;
+        background: #05080a;
+        color: #f2f5f3;
+        font-family: system-ui, sans-serif;
+        text-align: center;
+      }
+      a {
+        color: #b4f84c;
+      }
+    </style>
+  </head>
+  <body>
+    <p>Abrindo o seu app de e-mail…<br /><a id="link" href="/">Voltar ao site</a></p>
+    <script>
+      // Página de apoio: leva ao app de e-mail padrão quando o app do Gmail não está instalado.
+      // Só aceita links mailto: (nunca redireciona para outro site).
+      var u = new URLSearchParams(location.search).get('u') || '';
+      if (u.indexOf('mailto:') === 0) {
+        document.getElementById('link').href = u;
+        document.getElementById('link').textContent = 'Abrir o e-mail';
+        location.replace(u);
+      }
+    </script>
+  </body>
+</html>
