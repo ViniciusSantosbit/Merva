@@ -17,6 +17,7 @@ export function Time({
   includeDrafts?: boolean;
 }) {
   const rootRef = useScrollReveal();
+  const [titleBefore = '', titleAfter = ''] = timeContent.title.split('MERVA');
   const visible = selectTeamMembers(members, includeDrafts);
 
   return (
@@ -24,7 +25,7 @@ export function Time({
       ref={rootRef}
       id="time"
       aria-labelledby="time-title"
-      className="relative px-4 py-20 lg:py-28"
+      className="relative -scroll-mt-[12px] px-4 pt-8 pb-20 lg:-scroll-mt-[20px] lg:pt-10 lg:pb-28"
     >
       <div className="container-site">
         <div className="mx-auto max-w-4xl text-center">
@@ -36,7 +37,9 @@ export function Time({
             data-reveal
             className="mt-4 font-display text-[clamp(2rem,1.4rem+2.4vw,3.5rem)] leading-[1.1] font-extrabold tracking-[-0.02em] text-balance text-white"
           >
-            {timeContent.title}
+            {titleBefore}
+            <span className="text-lime">MERVA</span>
+            {titleAfter}
           </h2>
         </div>
 

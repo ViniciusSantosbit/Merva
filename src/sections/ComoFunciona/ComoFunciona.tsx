@@ -8,7 +8,7 @@ export function ComoFunciona() {
     <section
       id="como-funciona"
       aria-labelledby="como-funciona-title"
-      className="relative -scroll-mt-[76px] overflow-x-clip px-4 py-14 lg:py-20"
+      className="relative -scroll-mt-[12px] overflow-x-clip px-4 pt-8 pb-4 lg:-scroll-mt-[20px] lg:pt-10 lg:pb-6"
     >
       <div className="container-site">
         <div className="mx-auto max-w-3xl text-center">

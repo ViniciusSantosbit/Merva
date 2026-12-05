@@ -105,7 +105,10 @@ export function Navbar() {
         {t.skipLink}
       </a>
 
-      <header ref={headerRef} className="fixed inset-x-0 top-0 z-50">
+      <header
+        ref={headerRef}
+        className={`fixed inset-x-0 top-0 z-50 border-b transition-colors duration-300 lg:border-transparent lg:bg-transparent ${docked || open ? 'border-line bg-bg/95' : 'border-transparent bg-transparent'}`}
+      >
         {/* Logo que viaja entre o topo e a pílula (só desktop). */}
         <a
           href="#inicio"

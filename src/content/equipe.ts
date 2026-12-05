@@ -50,6 +50,6 @@ export const equipe: readonly MembroEquipe[] = [
 
 export const timeContent = {
   eyebrow: 'Time',
-  title: 'Nosso Time',
+  title: 'Time da MERVA',
   photoAreaLabel: 'Área de fotografia do sócio',
 } as const;

@@ -13,7 +13,7 @@ export function Planos() {
       ref={rootRef}
       id="planos"
       aria-labelledby="planos-title"
-      className="relative -scroll-mt-[84px] px-4 py-20 lg:-scroll-mt-[116px] lg:py-28"
+      className="relative -scroll-mt-[20px] px-4 pt-10 pb-8 lg:-scroll-mt-[28px] lg:pt-12 lg:pb-10"
     >
       <div className="container-site">
         <div className="mx-auto max-w-4xl text-center">

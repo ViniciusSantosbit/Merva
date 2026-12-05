@@ -33,7 +33,7 @@ export function Solucoes() {
     <section
       id="solucoes"
       aria-labelledby="solucoes-title"
-      className="relative -scroll-mt-[88px] px-4 py-20 lg:-scroll-mt-[155px] lg:py-28"
+      className="relative -scroll-mt-[88px] px-4 pt-20 pb-6 lg:-scroll-mt-[155px] lg:pt-28 lg:pb-8"
     >
       <div className="container-site">
         <p className="inline-block border border-lime px-4 py-2 text-xs font-semibold tracking-[0.25em] text-lime uppercase">

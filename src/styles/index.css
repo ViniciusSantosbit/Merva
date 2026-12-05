@@ -131,9 +131,21 @@ body {
   }
   .hero-float {
     animation: hero-float 7s ease-in-out infinite;
+    will-change: transform;
   }
   .hero-glow {
     animation: hero-breathe 7s ease-in-out infinite;
+    will-change: opacity;
+  }
+  /* Celular: sem a pulsação do brilho borrado (pesada para a GPU móvel). */
+  @media (width < 64rem) {
+    .hero-glow {
+      animation: none;
+      filter: blur(24px);
+    }
+    .hero-circle {
+      filter: blur(12px);
+    }
   }
 }
 

@@ -20,7 +20,7 @@ export function Faq() {
       ref={ref}
       id="faq"
       aria-labelledby="faq-title"
-      className="relative bg-[#060606] px-4 py-16 lg:py-20"
+      className="relative -scroll-mt-[44px] bg-[#060606] px-4 py-16 lg:-scroll-mt-[60px] lg:py-20"
     >
       <div className="container-site">
         <div data-reveal>

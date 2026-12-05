@@ -275,3 +275,13 @@
   outline: 2px solid var(--color-lime);
   outline-offset: 3px;
 }
+
+/* Telas muito estreitas (≤ 359px): evita reticências nos títulos e subtítulos. */
+@media (max-width: 359px) {
+  .smc-t {
+    font-size: 18px !important;
+  }
+  .smc-sub {
+    font-size: 12px !important;
+  }
+}

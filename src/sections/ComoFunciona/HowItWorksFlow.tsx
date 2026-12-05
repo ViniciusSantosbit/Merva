@@ -90,7 +90,7 @@ function DesktopFlow() {
   return (
     <div
       ref={containerRef}
-      className="flow-grid relative mx-auto hidden h-[480px] max-w-5xl grid-cols-[280px_1fr_280px] items-center lg:grid"
+      className="flow-grid relative mx-auto hidden h-[400px] max-w-5xl grid-cols-[280px_1fr_280px] items-center lg:grid"
     >
       <FlowConnectorLines
         paths={paths}
