@@ -1,5 +1,5 @@
 import { Mail } from 'lucide-react';
-import type { ReactNode } from 'react';
+import type { MouseEvent, ReactNode } from 'react';
 import { ComingSoonButton } from '@/components/common/ComingSoonButton/ComingSoonButton';
 import { contatos } from '@/content/contatos';
 import { emailLinkProps } from '@/lib/contact';
@@ -40,6 +40,7 @@ export interface SocialItem {
   href?: string;
   external?: boolean;
   comingSoon?: string;
+  onClick?: (event: MouseEvent<HTMLAnchorElement>) => void;
 }
 
 export const socialItems: SocialItem[] = [
@@ -54,6 +55,7 @@ export const socialItems: SocialItem[] = [
     key: 'email',
     label: contatos.redes.email.label,
     href: emailLinkProps.href,
+    onClick: emailLinkProps.onClick,
     icon: <Mail size={20} aria-hidden="true" />,
     external: true,
   },
@@ -73,6 +75,7 @@ export function SocialIconLink({ item, className }: { item: SocialItem; classNam
       href={item.href}
       aria-label={item.label}
       title={item.label}
+      onClick={item.onClick}
       {...(item.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
       className={className}
     >

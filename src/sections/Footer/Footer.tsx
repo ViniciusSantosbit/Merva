@@ -12,7 +12,7 @@ import './footer.css';
 const channels = [
   { label: 'WhatsApp', comingSoon: contatos.redes.whatsapp.emBreve },
   { label: 'Instagram', href: contatos.redes.instagram.href },
-  { label: 'E-mail', href: emailLinkProps.href },
+  { label: 'E-mail', href: emailLinkProps.href, onClick: emailLinkProps.onClick },
 ];
 
 export function Footer() {
@@ -87,6 +87,7 @@ export function Footer() {
                         <a
                           key={channel.label}
                           href={channel.href}
+                          onClick={channel.onClick}
                           target="_blank"
                           rel="noopener noreferrer"
                         >
