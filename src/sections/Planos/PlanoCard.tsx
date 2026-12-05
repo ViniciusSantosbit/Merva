@@ -2,7 +2,7 @@ import { ArrowUpRight, Bot, Check, Cpu, Workflow } from 'lucide-react';
 import type { ComponentType, CSSProperties } from 'react';
 import { planos, type PlanoIcon } from '@/content/planos';
 import { useCardTilt } from '@/hooks/useCardTilt';
-import { buildDiagnosticoMailto } from '@/lib/contact';
+import { emailLinkProps } from '@/lib/contact';
 
 type Plano = (typeof planos.items)[number];
 
@@ -69,7 +69,7 @@ export function PlanoCard({ plano, delay }: { plano: Plano; delay: number }) {
         </div>
 
         <a
-          href={buildDiagnosticoMailto()}
+          {...emailLinkProps}
           aria-label={`${plano.cta}: ${plano.name}`}
           className="mt-5 flex min-h-10 items-center justify-between gap-3 rounded-xl border border-(--plano-accent) px-5 text-sm font-semibold text-(--plano-accent) transition-colors hover:bg-(--plano-accent)/10"
         >

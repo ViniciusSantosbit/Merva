@@ -1,6 +1,8 @@
 import { Mail } from 'lucide-react';
 import type { ReactNode } from 'react';
+import { ComingSoonButton } from '@/components/common/ComingSoonButton/ComingSoonButton';
 import { contatos } from '@/content/contatos';
+import { emailLinkProps } from '@/lib/contact';
 
 function WhatsAppIcon() {
   return (
@@ -30,37 +32,64 @@ function InstagramIcon() {
   );
 }
 
-export const socialItems: {
+export interface SocialItem {
   key: string;
   label: string;
-  href: string;
   icon: ReactNode;
-  external: boolean;
-}[] = [
-  { key: 'whatsapp', ...contatos.redes.whatsapp, icon: <WhatsAppIcon />, external: true },
+  /** Link externo. Sem href, o item mostra o aviso "Em breve" ao ser clicado. */
+  href?: string;
+  external?: boolean;
+  comingSoon?: string;
+}
+
+export const socialItems: SocialItem[] = [
+  {
+    key: 'whatsapp',
+    label: contatos.redes.whatsapp.label,
+    icon: <WhatsAppIcon />,
+    comingSoon: contatos.redes.whatsapp.emBreve,
+  },
   { key: 'instagram', ...contatos.redes.instagram, icon: <InstagramIcon />, external: true },
   {
     key: 'email',
-    ...contatos.redes.email,
+    label: contatos.redes.email.label,
+    href: emailLinkProps.href,
     icon: <Mail size={20} aria-hidden="true" />,
-    external: false,
+    external: true,
   },
 ];
+
+/** Ícone de rede: link para fora ou botão com aviso "Em breve". */
+export function SocialIconLink({ item, className }: { item: SocialItem; className: string }) {
+  if (item.comingSoon || !item.href) {
+    return (
+      <ComingSoonButton label={item.label} message={item.comingSoon ?? ''} className={className}>
+        {item.icon}
+      </ComingSoonButton>
+    );
+  }
+  return (
+    <a
+      href={item.href}
+      aria-label={item.label}
+      title={item.label}
+      {...(item.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+      className={className}
+    >
+      {item.icon}
+    </a>
+  );
+}
 
 export function SocialLinks({ className = '' }: { className?: string }) {
   return (
     <ul className={`flex items-center gap-4 ${className}`}>
       {socialItems.map((item) => (
         <li key={item.key}>
-          <a
-            href={item.href}
-            aria-label={item.label}
-            title={item.label}
-            {...(item.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+          <SocialIconLink
+            item={item}
             className="inline-flex min-h-11 items-center justify-center rounded-sm text-muted transition-colors hover:text-white"
-          >
-            {item.icon}
-          </a>
+          />
         </li>
       ))}
     </ul>

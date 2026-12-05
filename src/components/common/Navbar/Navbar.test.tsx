@@ -30,7 +30,8 @@ describe('Navbar', () => {
     render(<Navbar />);
     const cta = screen.getByRole('link', { name: t.cta });
     expect(cta.getAttribute('href')).toBe(buildDiagnosticoMailto());
-    expect(cta.getAttribute('href')).toMatch(/^mailto:/);
+    expect(cta.getAttribute('href')).toMatch(/^https:\/\/mail\.google\.com\/mail\//);
+    expect(cta.getAttribute('target')).toBe('_blank');
   });
 
   it('primeiro link é "Pular para o conteúdo"', () => {

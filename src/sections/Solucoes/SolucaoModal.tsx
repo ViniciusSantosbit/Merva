@@ -1,7 +1,7 @@
 import { ArrowRight, Check, X } from 'lucide-react';
 import { useEffect, useRef } from 'react';
 import { solucoes } from '@/content/solucoes';
-import { buildDiagnosticoMailto } from '@/lib/contact';
+import { emailLinkProps } from '@/lib/contact';
 
 type Card = (typeof solucoes.cards)[number];
 
@@ -104,7 +104,7 @@ export function SolucaoModal({ card, onClose }: SolucaoModalProps) {
         <p className="mt-6 text-xs leading-relaxed text-muted">{t.note}</p>
 
         <a
-          href={buildDiagnosticoMailto()}
+          {...emailLinkProps}
           className="group mt-6 inline-flex min-h-11 items-center gap-2 rounded-full bg-linear-to-r from-green-mid to-lime px-6 text-sm font-semibold text-bg"
         >
           {t.cta}

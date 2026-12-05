@@ -1,18 +1,19 @@
 import { MapPin } from 'lucide-react';
-import { socialItems } from '@/components/common/SocialLinks/SocialLinks';
+import { ComingSoonButton } from '@/components/common/ComingSoonButton/ComingSoonButton';
+import { SocialIconLink, socialItems } from '@/components/common/SocialLinks/SocialLinks';
 import { navLinks } from '@/content/navigation';
 import { contatos } from '@/content/contatos';
 import { footerContent as content } from '@/content/footer';
 import { useScrollReveal } from '@/hooks/useScrollReveal';
-import { buildDiagnosticoMailto } from '@/lib/contact';
+import { emailLinkProps } from '@/lib/contact';
 import { CostSimulator } from './CostSimulator';
 import './footer.css';
 
 const channels = [
-  { label: 'WhatsApp', href: contatos.redes.whatsapp.href, external: true },
-  { label: 'Instagram', href: contatos.redes.instagram.href, external: true },
-  { label: 'E-mail', href: buildDiagnosticoMailto(), external: false },
-].filter((channel) => channel.href && channel.href !== '#');
+  { label: 'WhatsApp', comingSoon: contatos.redes.whatsapp.emBreve },
+  { label: 'Instagram', href: contatos.redes.instagram.href },
+  { label: 'E-mail', href: emailLinkProps.href },
+];
 
 export function Footer() {
   const revealRoot = useScrollReveal();
@@ -72,17 +73,27 @@ export function Footer() {
                 )}
                 {card.id === 'contato' && channels.length > 0 && (
                   <nav className="footer-channels" aria-label={content.channelsLabel}>
-                    {channels.map((channel) => (
-                      <a
-                        key={channel.label}
-                        href={channel.href}
-                        {...(channel.external
-                          ? { target: '_blank', rel: 'noopener noreferrer' }
-                          : {})}
-                      >
-                        {channel.label} <span aria-hidden="true">↗</span>
-                      </a>
-                    ))}
+                    {channels.map((channel) =>
+                      channel.comingSoon ? (
+                        <ComingSoonButton
+                          key={channel.label}
+                          label={channel.label}
+                          message={channel.comingSoon}
+                          className="footer-channel-btn"
+                        >
+                          {channel.label} <span aria-hidden="true">↗</span>
+                        </ComingSoonButton>
+                      ) : (
+                        <a
+                          key={channel.label}
+                          href={channel.href}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                        >
+                          {channel.label} <span aria-hidden="true">↗</span>
+                        </a>
+                      ),
+                    )}
                   </nav>
                 )}
               </div>
@@ -100,14 +111,7 @@ export function Footer() {
             <ul className="footer-social" aria-label={content.socialLabel}>
               {socialItems.map((item) => (
                 <li key={item.key}>
-                  <a
-                    href={item.href}
-                    aria-label={item.label}
-                    title={item.label}
-                    {...(item.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
-                  >
-                    {item.icon}
-                  </a>
+                  <SocialIconLink item={item} className="" />
                 </li>
               ))}
             </ul>

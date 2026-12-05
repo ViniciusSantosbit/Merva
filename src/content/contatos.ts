@@ -1,13 +1,25 @@
 export const contatos = {
   diagnostico: {
-    email: '[PENDENTE: e-mail de diagnóstico]',
-    assunto: 'Diagnóstico gratuito — MERVA',
+    email: 'merva.tech2@gmail.com',
+    assunto: 'Reunião com a Merva',
+    /** Texto pronto do e-mail; os trechos entre colchetes o cliente preenche. */
+    corpo: `Olá, equipe da Merva,
+
+Sou sócio na [Nome da Empresa] e entrei em contato pelo site de vocês. Gostaria de agendar uma breve reunião para conhecer suas propostas e conversar sobre possíveis oportunidades de parceria e negócios em conjunto.
+
+Vocês teriam disponibilidade nesta semana ou na próxima para uma conversa rápida de 20 minutos?
+
+Atenciosamente,
+
+[Seu Nome]
+[Seu Cargo / Sócio] - [Nome da Empresa]
+[Seu Telefone / LinkedIn]`,
   },
   redes: {
     whatsapp: {
       label: 'WhatsApp da MERVA',
-      /** [PENDENTE: número de WhatsApp no formato https://wa.me/55DDDNUMERO] */
-      href: '#',
+      /** Aviso exibido ao clicar, enquanto o número não está disponível. */
+      emBreve: 'Em breve',
     },
     instagram: {
       label: 'Instagram da MERVA',
@@ -15,7 +27,6 @@ export const contatos = {
     },
     email: {
       label: 'E-mail da MERVA',
-      href: 'mailto:merva.tech2@gmail.com',
     },
   },
 } as const;

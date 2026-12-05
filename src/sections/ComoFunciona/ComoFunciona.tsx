@@ -1,6 +1,6 @@
 import { ArrowRight } from 'lucide-react';
 import { comoFunciona } from '@/content/comoFunciona';
-import { buildDiagnosticoMailto } from '@/lib/contact';
+import { emailLinkProps } from '@/lib/contact';
 import { HowItWorksFlow } from './HowItWorksFlow';
 
 export function ComoFunciona() {
@@ -50,7 +50,7 @@ export function ComoFunciona() {
 
           <div className="text-center">
             <a
-              href={buildDiagnosticoMailto()}
+              {...emailLinkProps}
               className="group inline-flex min-h-11 items-center gap-2 rounded-full bg-linear-to-r from-green-mid to-lime px-6 text-sm font-semibold text-bg"
             >
               {comoFunciona.cta}

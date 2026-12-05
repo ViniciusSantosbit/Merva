@@ -2,7 +2,7 @@ import { ArrowRight } from 'lucide-react';
 import { AsciiMervaSymbol } from '@/components/common/AsciiMervaSymbol/AsciiMervaSymbol';
 import { SocialLinks } from '@/components/common/SocialLinks/SocialLinks';
 import { hero } from '@/content/hero';
-import { buildDiagnosticoMailto } from '@/lib/contact';
+import { emailLinkProps } from '@/lib/contact';
 
 export function Hero() {
   return (
@@ -51,7 +51,7 @@ export function Hero() {
           <div className="hero-in hero-in-3 mt-8 flex flex-wrap lg:mt-10 items-start gap-x-8 gap-y-4">
             <div className="flex flex-col items-center gap-4">
               <a
-                href={buildDiagnosticoMailto()}
+                {...emailLinkProps}
                 className="group inline-flex min-h-12 items-center gap-3 rounded-full bg-linear-to-r from-green-mid to-lime px-7 text-base font-semibold text-bg shadow-[0_10px_40px_-10px_rgb(180_248_76/0.6)] transition-shadow hover:shadow-[0_12px_48px_-8px_rgb(180_248_76/0.8)]"
               >
                 {hero.primaryCta}

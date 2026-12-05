@@ -4,7 +4,7 @@ import { RevolvingGlareNavbar } from '@/components/ui/RevolvingGlareNavbar/Revol
 import { navigationText as t, navLinks } from '@/content/navigation';
 import { useActiveSection } from '@/hooks/useActiveSection';
 import { useScrolled } from '@/hooks/useScrolled';
-import { buildDiagnosticoMailto } from '@/lib/contact';
+import { emailLinkProps } from '@/lib/contact';
 
 const ICON_SIZE = 16;
 const MENU_ID = 'menu-mobile';
@@ -18,7 +18,6 @@ export function Navbar() {
   const active = useActiveSection(sectionIds);
   const buttonRef = useRef<HTMLButtonElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
-  const mailto = buildDiagnosticoMailto();
 
   // Logo flutuante (desktop): sai do lado do nome e entra na pílula ao rolar.
   const docked = useScrolled(24);
@@ -157,7 +156,7 @@ export function Navbar() {
           </nav>
 
           <div className="flex items-center justify-self-end">
-            <a href={mailto} className={`${ctaClass} hidden lg:inline-flex`}>
+            <a {...emailLinkProps} className={`${ctaClass} hidden lg:inline-flex`}>
               {t.cta}
             </a>
             <button
@@ -200,7 +199,7 @@ export function Navbar() {
               ))}
             </ul>
             <a
-              href={mailto}
+              {...emailLinkProps}
               className={`${ctaClass} mt-8 flex w-full`}
               onClick={() => closeMenu(false)}
             >
