@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -169 928 928" width="928" height="928">
+  <!-- [PENDENTE: substituir pelo SVG oficial do símbolo; geometria redesenhada a partir do PNG] -->
+  <defs>
+    <linearGradient id="merva-g" x1="0" y1="590" x2="928" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#0A5A4B" />
+      <stop offset="0.5" stop-color="#5FAA4A" />
+      <stop offset="1" stop-color="#B4F84C" />
+    </linearGradient>
+  </defs>
+  <path
+    fill="url(#merva-g)"
+    d="M175 335H87L0 460l87 128h150l91-128-43-67 95-143-80-125 37-50h68l35 53-38 55 133 219h60l37 60-35 53h-64l-81-127-50 74 86 128h152l90-130-50-80 85-120h73l90-132L838 0H686l-89 128 43 72 92-125h65l33 53-37 55h-65l-96 147h-64l-81-123 51-82-82-122H288l-88 124 87 131-92 145 35 57-37 55h-65l-38-55 85-125Z"
+  />
+</svg>
