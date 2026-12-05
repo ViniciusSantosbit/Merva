@@ -30,7 +30,13 @@ function InstagramIcon() {
   );
 }
 
-const items: { key: string; label: string; href: string; icon: ReactNode; external: boolean }[] = [
+export const socialItems: {
+  key: string;
+  label: string;
+  href: string;
+  icon: ReactNode;
+  external: boolean;
+}[] = [
   { key: 'whatsapp', ...contatos.redes.whatsapp, icon: <WhatsAppIcon />, external: true },
   { key: 'instagram', ...contatos.redes.instagram, icon: <InstagramIcon />, external: true },
   {
@@ -44,7 +50,7 @@ const items: { key: string; label: string; href: string; icon: ReactNode; extern
 export function SocialLinks({ className = '' }: { className?: string }) {
   return (
     <ul className={`flex items-center gap-4 ${className}`}>
-      {items.map((item) => (
+      {socialItems.map((item) => (
         <li key={item.key}>
           <a
             href={item.href}

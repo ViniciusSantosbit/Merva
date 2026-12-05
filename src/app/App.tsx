@@ -1,6 +1,7 @@
 import { Navbar } from '@/components/common/Navbar/Navbar';
 import { ComoFunciona } from '@/sections/ComoFunciona/ComoFunciona';
 import { Faq } from '@/sections/Faq/Faq';
+import { Footer } from '@/sections/Footer/Footer';
 import { Hero } from '@/sections/Hero/Hero';
 import { Planos } from '@/sections/Planos/Planos';
 import { Solucoes } from '@/sections/Solucoes/Solucoes';
@@ -18,6 +19,7 @@ export function App() {
         <Time />
         <Faq />
       </main>
+      <Footer />
     </>
   );
 }

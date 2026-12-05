@@ -26,7 +26,7 @@ export function Hero() {
       <div aria-hidden="true" className="hero-light pointer-events-none absolute inset-0 -z-10" />
 
       <div className="container-site grid items-center gap-8 py-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:pt-8 lg:pb-24">
-        <div className="relative z-10 max-w-[680px]">
+        <div className="relative z-10 max-w-[680px] lg:translate-y-[55px]">
           <h1
             id="hero-title"
             className="hero-in font-display text-[clamp(2.5rem,1.75rem+3.333vw,4.75rem)] leading-[1.05] font-extrabold tracking-[-0.03em] text-white"
